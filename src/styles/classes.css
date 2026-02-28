@@ -1,0 +1,488 @@
+/* ═══════════════════════════════════════════════════════════════
+   SINIFLAR (CLASSES) PAGE — Eldravan Universe
+   ═══════════════════════════════════════════════════════════════ */
+
+.classes-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #0a0a0c;
+    color: #f0e6d2;
+    font-family: "Spiegel", "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 500;
+    padding-top: 72px;
+}
+
+/* --- GRID VIEW HEADER & FILTERS --- */
+.classes-grid-view {
+    padding: 40px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.classes-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.classes-title {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #f0e6d2;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.classes-subtitle {
+    font-size: 16px;
+    color: #c8aa6e;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* --- GRID LAYOUT --- */
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* --- CLASS CARD --- */
+.class-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 32px;
+    background: rgba(17, 19, 24, 0.85);
+    border: 1px solid rgba(200, 155, 60, 0.12);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    min-height: 220px;
+}
+
+.class-card:hover {
+    border-color: #c89b3c;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(200, 155, 60, 0.15);
+}
+
+.class-card-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    object-fit: contain;
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.class-card:hover .class-card-icon {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.class-card-name {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #f0e6d2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.class-card-count {
+    font-size: 13px;
+    color: #7a7a85;
+    letter-spacing: 0.05em;
+}
+
+.class-card-desc {
+    font-size: 14px;
+    color: #a0a0b0;
+    line-height: 1.5;
+    margin-top: 12px;
+    max-width: 240px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CLASS DETAIL VIEW
+   ═══════════════════════════════════════════════════════════════ */
+
+.classes-detail-view {
+    width: 100%;
+    background: #0a0a0c;
+    padding: 40px;
+}
+
+.class-detail-header {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(200, 155, 60, 0.15);
+}
+
+.class-detail-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.class-detail-name {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #f0e6d2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.class-detail-desc {
+    font-size: 16px;
+    color: #a0a0b0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.class-detail-back {
+    position: fixed;
+    top: 84px;
+    left: 40px;
+    z-index: 9995;
+    background: rgba(10, 10, 12, 0.75);
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    color: #f0e6d2;
+    padding: 12px 24px;
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.class-detail-back:hover {
+    background: rgba(200, 155, 60, 0.2);
+    border-color: #c89b3c;
+    color: #fff;
+}
+
+/* --- CHAMPIONS IN CLASS --- */
+.class-champions-title {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #c8aa6e;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.class-champions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.class-champ-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    text-decoration: none;
+    background: #111;
+    border: 1px solid transparent;
+    transition: border-color 0.4s ease;
+    cursor: pointer;
+}
+
+.class-champ-card:hover {
+    border-color: #c89b3c;
+}
+
+.class-champ-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center top;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.class-champ-card:hover .class-champ-card-image {
+    transform: scale(1.08);
+}
+
+.class-champ-card-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(10, 10, 12, 0.9) 0%, rgba(10, 10, 12, 0) 100%);
+}
+
+.class-champ-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.class-champ-card-name {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #f0e6d2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.class-champ-card-role {
+    font-size: 12px;
+    color: #c8aa6e;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+}
+
+/* --- FOOTER --- */
+.class-page-footer {
+    text-align: center;
+    padding: 60px 40px 80px;
+}
+
+.class-page-back-footer {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(10, 10, 12, 0.6);
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    color: #f0e6d2;
+    padding: 14px 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.class-page-back-footer:hover {
+    background: rgba(200, 155, 60, 0.15);
+    border-color: #c89b3c;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .classes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .class-detail-name {
+        font-size: 28px;
+    }
+
+    .class-detail-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NEW: Card Enhancements
+   ═══════════════════════════════════════════════════════════════ */
+
+.class-card-name-en {
+    font-family: "Spiegel", "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #7a7a85;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.class-card-hitdie {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #c8aa6e;
+    background: rgba(200, 155, 60, 0.1);
+    border: 1px solid rgba(200, 155, 60, 0.25);
+    padding: 4px 14px;
+    margin-bottom: 10px;
+    letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NEW: Detail View — Stats, Proficiencies, Features
+   ═══════════════════════════════════════════════════════════════ */
+
+.class-detail-name-en {
+    font-family: "Spiegel", "Segoe UI", sans-serif;
+    font-size: 16px;
+    color: #7a7a85;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* Stats */
+.class-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto 32px;
+}
+
+.class-stat-box {
+    background: rgba(200, 155, 60, 0.05);
+    border: 1px solid rgba(200, 155, 60, 0.15);
+    padding: 20px;
+    text-align: center;
+}
+
+.class-stat-label {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c8aa6e;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.class-stat-value {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #f0e6d2;
+    letter-spacing: 0.04em;
+}
+
+.class-stat-badges {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.class-badge {
+    display: inline-block;
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c8aa6e;
+    background: rgba(200, 155, 60, 0.12);
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    padding: 4px 14px;
+    letter-spacing: 0.08em;
+}
+
+/* Proficiencies */
+.class-detail-proficiencies {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    border: 1px solid rgba(200, 155, 60, 0.1);
+    background: rgba(17, 19, 24, 0.6);
+}
+
+.class-prof-row {
+    display: flex;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(200, 155, 60, 0.06);
+    align-items: baseline;
+}
+
+.class-prof-row:last-child {
+    border-bottom: none;
+}
+
+.class-prof-label {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c8aa6e;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 180px;
+}
+
+.class-prof-value {
+    font-size: 14px;
+    color: #a0a0b0;
+    line-height: 1.5;
+}
+
+/* Features */
+.class-detail-features-title {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #c8aa6e;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.class-detail-features {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.class-feature-item {
+    background: rgba(17, 19, 24, 0.6);
+    border: 1px solid rgba(200, 155, 60, 0.08);
+    padding: 18px 24px;
+    transition: border-color 0.3s;
+}
+
+.class-feature-item:hover {
+    border-color: rgba(200, 155, 60, 0.25);
+}
+
+.class-feature-name {
+    font-family: "Beaufort for LOL", Georgia, serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #f0e6d2;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.class-feature-desc {
+    font-size: 14px;
+    color: #a0a0b0;
+    line-height: 1.6;
+}

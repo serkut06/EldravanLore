@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eldravan DM Paneli</title>
+
+
+
+  <!-- ELDRAVAN PATCH CSS (Buraya sonra ek CSS yapıştıracağız) -->
+
+
+
+</head>
+
+<body class="universe-mode">
+
+
+
+  <!-- ÜST NAVBAR (Universe Modu) -->
+  <nav id="topNavbar" class="top-navbar">
+    <div class="top-navbar-left">
+      <a class="top-navbar-logo" href="#" onclick="switchToUniverse(); return false;" title="Eldravan">
+        <img src="/images/img_78077ecc.png" alt="Eldravan" class="top-navbar-logo-img" />
+      </a>
+      <div class="top-navbar-divider"></div>
+      <ul class="top-navbar-menu">
+        <li><a href="#" class="top-navbar-link active" onclick="switchToUniverse(); return false;">EVREN</a></li>
+        <li><a href="#" class="top-navbar-link" onclick="showChampionsPage(); return false;">ŞAMPİYONLAR</a></li>
+        <li><a href="#" class="top-navbar-link" onclick="showRegionsPage(); return false;">BÖLGELER</a></li>
+        <li><a href="#" class="top-navbar-link" onclick="showClassesPage(); return false;">SINIFLAR</a></li>
+        <li><a href="#" class="top-navbar-link" onclick="showRacesPage(); return false;">IRKLAR</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ANA ALAN -->
+  <div class="main-area">
+
+    <!-- HARİTA -->
+
+
+
+    <!-- BÖLGELER SAYFASI -->
+    <div id="regions-page" class="regions-page" style="display:none;">
+      <div id="regions-grid-view" class="regions-grid-view">
+        <div class="regions-header">
+          <h1 class="regions-title">BÖLGELER</h1>
+          <p class="regions-subtitle">Eldravan'ın kadim topraklarını keşfet</p>
+        </div>
+        <div id="regionsGrid" class="regions-grid"></div>
+      </div>
+      <div id="regions-detail-view" class="regions-detail-view" style="display:none;"></div>
+    </div>
+
+    <!-- ŞAMPİYONLAR SAYFASI -->
+    <div id="champions-page" class="champions-page" style="display:none;">
+      <div id="champions-grid-view" class="champions-grid-view">
+        <div class="champions-header">
+          <h1 class="champions-title">ŞAMPİYONLAR</h1>
+          <p class="champions-subtitle">Eldravan'ın efsanevi kahramanlarını keşfet</p>
+        </div>
+        <div class="champions-filter-bar">
+          <input type="text" id="champSearch" class="champ-search-input" placeholder="Şampiyon Ara..."
+            oninput="filterChampions()">
+          <select id="champRoleFilter" class="champ-filter-select" onchange="filterChampions()">
+            <option value="all">Tüm Sınıflar</option>
+            <option value="SAVAŞÇI">Savaşçı</option>
+            <option value="PALADİN">Paladin</option>
+            <option value="OKÇU">Okçu / Suikastçı</option>
+            <option value="BÜYÜCÜ">Büyücü</option>
+          </select>
+        </div>
+        <div id="championsGrid" class="champions-grid"></div>
+      </div>
+      <div id="champions-detail-view" class="champions-detail-view" style="display:none;"></div>
+    </div>
+
+    <!-- SINIFLAR SAYFASI -->
+    <div id="classes-page" class="classes-page" style="display:none;">
+      <div id="classes-grid-view" class="classes-grid-view">
+        <div class="classes-header">
+          <h1 class="classes-title">SINIFLAR</h1>
+          <p class="classes-subtitle">Eldravan'ın savaş sınıflarını keşfet</p>
+        </div>
+        <div id="classesGrid" class="classes-grid"></div>
+      </div>
+      <div id="classes-detail-view" class="classes-detail-view" style="display:none;"></div>
+    </div>
+
+    <!-- IRKLAR SAYFASI -->
+    <div id="races-page" class="classes-page" style="display:none;">
+      <div id="races-grid-view" class="classes-grid-view">
+        <div class="classes-header">
+          <h1 class="classes-title">IRKLAR</h1>
+          <p class="classes-subtitle">Eldravan'ın köklü soyları ve onlara mensup kahramanlar</p>
+        </div>
+        <div id="racesGrid" class="classes-grid"></div>
+      </div>
+      <div id="races-detail-view" class="classes-detail-view" style="display:none;"></div>
+    </div>
+
+    <!-- ANASAYFA -->
+    <div id="tab-home" class="tab eld-themed" style="display:block;">
+      <div class="home-wrap">
+        <section class="home-cinematic-hero home-reveal" aria-label="Cinematic campaign hero">
+          <img class="home-cinematic-fallback" src="/Harita.png" alt="Eldrevan sinematik arka plan" />
+          <video class="home-cinematic-video" id="homeCinematicVideo" autoplay muted loop playsinline preload="metadata"
+            poster="Harita.png">
+            <source src="/home-cinematic-hero.mp4" type="video/mp4" />
+          </video>
+          <div class="home-cinematic-overlay-2"></div>
+          <div class="home-cinematic-overlay-1"></div>
+          <div class="home-cinematic-content">
+            <img class="home-cinematic-brand" src="/eldravan-wordmark-crop.png" alt="Eldravan logo" />
+            <div class="home-cinematic-motto">"Düzenin ateşi, merhametin suyu, doğanın kökü, ölümün sesi... Eldravan'da
+              denge, savaşla kurulur."</div>
+          </div>
+        </section>
+
+        <section class="home-hero-shell home-content-shell home-reveal">
+          <div class="home-champion-carousel" id="homeChampionCarousel" aria-label="Kampanya karakter secici"
+            tabindex="0">
+            <div class="home-slider-wrap">
+              <div class="home-slider swiper" id="homeSlider">
+                <div class="swiper-wrapper">
+                  <article class="home-slide swiper-slide" data-kicker="Yeminli Muhafız" data-name="Arelia Vorn"
+                    data-motto="Kalkan düşmez, yemin sönmez.">
+                    <img class="home-slide-img" src="/home-characters/arelia-vorn.png" alt="Arelia Vorn" />
+                  </article>
+                  <article class="home-slide swiper-slide" data-kicker="Dirilmiş General" data-name="Arthurius Leonhart"
+                    data-motto="Ölüm bir son değil, cevapsız soruların bekleyişidir.">
+                    <img class="home-slide-img" src="/home-characters/arthur.png" alt="Arthurius Leonhart"
+                      loading="lazy" />
+                  </article>
+                  <article class="home-slide swiper-slide" data-kicker="Gümüş Gölge" data-name="Kael"
+                    data-motto="Gece beni saklar, oklarım asla şaşmaz.">
+                    <img class="home-slide-img" src="/home-characters/kael.png" alt="Kael" loading="lazy" />
+                  </article>
+                  <article class="home-slide swiper-slide" data-kicker="Demir Çekiç" data-name="Uldrak Kadimocak"
+                    data-motto="Döv, iç, yeniden döv.">
+                    <img class="home-slide-img" src="/home-characters/uldrak.png" alt="Uldrak Kadimocak"
+                      loading="lazy" />
+                  </article>
+                  <article class="home-slide swiper-slide" data-kicker="Maskesiz Gölgesiz" data-name="Vaelor"
+                    data-motto="Maskeyi bırakmak, gerçeği korumaktır.">
+                    <img class="home-slide-img" src="/home-characters/vaelor.png" alt="Vaelor" loading="lazy" />
+                  </article>
+                  <article class="home-slide swiper-slide" data-kicker="Ateş Yemini" data-name="Vorian Drax"
+                    data-motto="Ateşin içinde doğar, korkunun içinde değil.">
+                    <img class="home-slide-img" src="/home-characters/vorian-drax.png" alt="Vorian Drax"
+                      loading="lazy" />
+                  </article>
+                </div>
+              </div>
+
+              <button class="home-carousel-arrow left" type="button" onclick="homeSliderPrev()"
+                aria-label="Onceki karakter">
+                <svg class="home-direction-button" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="home-center-gradient-prev" gradientUnits="userSpaceOnUse" x1="12.6005"
+                      y1="47.5209" x2="86.6005" y2="47.5209">
+                      <stop offset="0" style="stop-color: #896b37;"></stop>
+                      <stop offset="0.5" style="stop-color: #c8b456;"></stop>
+                      <stop offset="1" style="stop-color: #896b37;"></stop>
+                    </linearGradient>
+                    <linearGradient id="home-top-gradient-prev" gradientUnits="userSpaceOnUse" x1="53.4222" y1="27.9995"
+                      x2="53.4222" y2="67.0005">
+                      <stop offset="0" style="stop-color: #c3a55d;"></stop>
+                      <stop offset="1" style="stop-color: #684a20;"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle class="home-outer-ring" fill="url(#home-top-gradient-prev)" cx="50" cy="50" r="43.5"></circle>
+                  <circle class="home-outer-ring-bg" cx="50" cy="50" r="41"></circle>
+                  <g>
+                    <circle class="home-inner-ring" fill="url(#home-center-gradient-prev)" cx="50" cy="50" r="34">
+                    </circle>
+                    <circle class="home-inner-ring-bg" cx="50" cy="50" r="30"></circle>
+                    <path class="home-arrow-shape home-prev-arrow" fill="url(#home-top-gradient-prev)"
+                      d="M48.78,28l-19,19l19,20l6-5l-10-11l21-0.07V43h-21l10-10L48.78,28z"></path>
+                  </g>
+                </svg>
+              </button>
+              <button class="home-carousel-arrow right" type="button" onclick="homeSliderNext()"
+                aria-label="Sonraki karakter">
+                <svg class="home-direction-button" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="home-center-gradient-next" gradientUnits="userSpaceOnUse" x1="12.6005"
+                      y1="47.5209" x2="86.6005" y2="47.5209">
+                      <stop offset="0" style="stop-color: #896b37;"></stop>
+                      <stop offset="0.5" style="stop-color: #c8b456;"></stop>
+                      <stop offset="1" style="stop-color: #896b37;"></stop>
+                    </linearGradient>
+                    <linearGradient id="home-top-gradient-next" gradientUnits="userSpaceOnUse" x1="53.4222" y1="27.9995"
+                      x2="53.4222" y2="67.0005">
+                      <stop offset="0" style="stop-color: #c3a55d;"></stop>
+                      <stop offset="1" style="stop-color: #684a20;"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle class="home-outer-ring" fill="url(#home-top-gradient-next)" cx="50" cy="50" r="43.5"></circle>
+                  <circle class="home-outer-ring-bg" cx="50" cy="50" r="41"></circle>
+                  <g>
+                    <circle class="home-inner-ring" fill="url(#home-center-gradient-next)" cx="50" cy="50" r="34">
+                    </circle>
+                    <circle class="home-inner-ring-bg" cx="50" cy="50" r="30"></circle>
+                    <path class="home-arrow-shape home-next-arrow" fill="url(#home-top-gradient-next)"
+                      d="M44.42,33l10,10h-21v7.93l21,0.07l-10,11l6,5l19-20l-19-19L44.42,33z"></path>
+                  </g>
+                </svg>
+              </button>
+            </div>
+
+            <div class="home-info-wrap">
+              <div class="home-info-slider swiper" id="homeInfoSlider" aria-live="polite">
+                <div class="swiper-wrapper"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+      </div>
+    </div>
+
+
+  </div> <!-- /main-area -->
+
+  <!-- TEK MODAL (NPC/Quest/Loot/Pin/Event düzenleme için) -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="mt" id="modalTitle">Modal</div>
+        <button class="btn secondary" onclick="closeModal()"><span class="ui-ico ui-ico-close"
+            aria-hidden="true"></span>Kapat</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+  <!-- ELDRAVAN PATCH JS (Buraya sonra ek JS yapıştıracağız) -->
+
+
+
+
+
+
+
+  <!-- KARAKTER HİKÂYE SAYFASI OVERLAY -->
+  <div id="chpOverlay" class="chp-overlay">
+    <button class="chp-back-btn" onclick="closeCharacterPage()">◂ GERİ DÖN</button>
+    <div id="chpContent"></div>
+  </div>
+
+  <!-- YAŞAM ÖYKÜSÜ OKUMA OVERLAY -->
+  <div id="chpStoryReader" class="chp-story-reader">
+    <button class="chp-back-btn" onclick="closeStoryReader()">◂ GERİ DÖN</button>
+    <div id="chpReaderContent"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script src="/assets/js/character-data.js"></script>
+  <script src="/assets/js/champions.js"></script>
+  <script src="/assets/js/regions.js"></script>
+  <script src="/assets/js/class-data.js"></script>
+  <script src="/assets/js/classes.js"></script>
+  <script src="/assets/js/race-data.js"></script>
+  <script src="/assets/js/races.js"></script>
+
+  <script>
+    /* ===== Karakter Hikâye Sayfası ===== */
+    var _chpActiveCharId = null;
+
+    function openCharacterPage(charId) {
+      if (typeof showChampionsPage === 'function' && typeof openChampionDetail === 'function') {
+        showChampionsPage();
+        openChampionDetail(charId);
+      }
+    }
+
+    function closeCharacterPage() {
+      const overlay = document.getElementById('chpOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      _chpActiveCharId = null;
+    }
+
+    /* ===== Yaşam Öyküsü Okuyucu ===== */
+    function openStoryReader(charId) {
+      const chars = window.ELDRAVAN_CHARACTERS;
+      if (!chars || !chars[charId]) return;
+      const c = chars[charId];
+      const reader = document.getElementById('chpStoryReader');
+      const content = document.getElementById('chpReaderContent');
+      if (!reader || !content) return;
+
+      const paragraphs = (c.fullStory || []).map((p, i) => {
+        if (i === 0) {
+          const firstLetter = p.charAt(0);
+          const rest = p.substring(1);
+          return `<p class="chp-reader-paragraph"><span class="chp-reader-dropcap">${firstLetter}</span>${rest}</p>`;
+        }
+        return `<p class="chp-reader-paragraph">${p}</p>`;
+      }).join('\n<div class="chp-reader-divider"><div class="chp-reader-divider-dot"></div></div>\n');
+
+      content.innerHTML = `
+        <header class="chp-reader-header">
+          <img class="chp-reader-header-img" src="${c.heroImage}" alt="" />
+          <div class="chp-reader-header-grad"></div>
+          <div class="chp-reader-header-content">
+            <div class="chp-reader-badge">YAŞAM ÖYKÜSÜ</div>
+            <h1 class="chp-reader-title">${c.name}</h1>
+            <div class="chp-reader-char">${c.kicker}</div>
+          </div>
+        </header>
+        <div class="chp-reader-body">
+          ${paragraphs}
+        </div>
+        <div class="chp-reader-footer">
+          <button class="chp-reader-back" onclick="closeStoryReader()">◂ KARAKTERE DÖN</button>
+        </div>
+      `;
+
+      reader.classList.add('active');
+      reader.scrollTop = 0;
+
+      // Push history state
+      history.pushState({ page: 'story-reader', charId: charId }, '', '#story/' + charId);
+    }
+
+    // Exposed explicitly to window for inline onclick handlers inside HTML templates
+    window.openStoryReader = openStoryReader;
+
+    function closeStoryReader(fromHistory = false) {
+      const reader = document.getElementById('chpStoryReader');
+      if (!reader) return;
+      reader.classList.remove('active');
+      if (!fromHistory) {
+        history.back(); // Go back to champion detail page
+      }
+    }
+    window.closeStoryReader = closeStoryReader;
+
+    /* ===== Mod Geçişi: Universe ↔ DM ===== */
+    function switchToUniverse() {
+      document.body.classList.remove('dm-mode');
+      document.body.classList.add('universe-mode');
+      // Tabları gizle
+      var rp = document.getElementById('regions-page'); if (rp) rp.style.display = 'none';
+      var cp = document.getElementById('champions-page'); if (cp) cp.style.display = 'none';
+      var clp = document.getElementById('classes-page'); if (clp) clp.style.display = 'none';
+      var rap = document.getElementById('races-page'); if (rap) rap.style.display = 'none';
+      if (typeof closeCharacterPage === 'function') closeCharacterPage();
+
+      // Home tab'ı aç
+      var th = document.getElementById('tab-home'); if (th) th.style.display = 'block';
+
+      // Navbar active
+      document.querySelectorAll('.top-navbar-link').forEach(function (l) { l.classList.remove('active') });
+      var links = document.querySelectorAll('.top-navbar-link');
+      links.forEach(function (l) { if (l.textContent.trim() === 'EVREN') l.classList.add('active'); });
+      // History
+      history.pushState({ page: 'home' }, '', '#');
+    }
+    window.switchToUniverse = switchToUniverse;
+
+    function showChampionsPage() {
+      document.body.classList.remove('dm-mode');
+      document.body.classList.add('universe-mode');
+      // Modalları kapat
+      if (typeof closeCharacterPage === 'function') closeCharacterPage();
+
+      // Diğerlerini gizle, Şampiyonları aç
+      document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+      var rp = document.getElementById('regions-page'); if (rp) rp.style.display = 'none';
+      var cp = document.getElementById('champions-page'); if (cp) cp.style.display = 'block';
+      var clp = document.getElementById('classes-page'); if (clp) clp.style.display = 'none';
+      var rap = document.getElementById('races-page'); if (rap) rap.style.display = 'none';
+
+      var cg = document.getElementById('champions-grid-view'); if (cg) cg.style.display = 'block';
+      var cd = document.getElementById('champions-detail-view'); if (cd) cd.style.display = 'none';
+
+      // Navbar active
+      document.querySelectorAll('.top-navbar-link').forEach(function (l) { l.classList.remove('active') });
+      var links = document.querySelectorAll('.top-navbar-link');
+      links.forEach(function (l) { if (l.textContent.trim() === 'ŞAMPİYONLAR') l.classList.add('active'); });
+
+      if (typeof renderChampionsGrid === 'function') renderChampionsGrid();
+      // History
+      history.pushState({ page: 'champions-grid' }, '', '#champions');
+    }
+    window.showChampionsPage = showChampionsPage;
+
+
+    /* ESC tuşu ile kapat */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var reader = document.getElementById('chpStoryReader');
+        if (reader && reader.classList.contains('active')) {
+          closeStoryReader();
+        } else if (document.getElementById('champions-detail-view') && document.getElementById('champions-detail-view').style.display === 'block') {
+          closeChampionDetail();
+        } else if (document.getElementById('champions-page') && document.getElementById('champions-page').style.display === 'block') {
+          switchToUniverse();
+        } else if (document.getElementById('regions-page') && document.getElementById('regions-page').style.display === 'block') {
+          switchToUniverse();
+        } else {
+          closeCharacterPage();
+        }
+      }
+    });
+
+    /* ===== Sayfa yüklendiğinde hash'e göre yönlendir ===== */
+    window.addEventListener('load', function () {
+      var h = window.location.hash;
+      if (h === '#champions') {
+        setTimeout(function () { if (typeof showChampionsPage === 'function') showChampionsPage(); }, 300);
+      } else if (h && h.startsWith('#champion/')) {
+        var charId = h.replace('#champion/', '');
+        setTimeout(function () { if (typeof showChampionsPage === 'function' && typeof openChampionDetail === 'function') { showChampionsPage(); openChampionDetail(charId); } }, 300);
+      } else if (h === '#regions') {
+        setTimeout(function () { if (typeof showRegionsPage === 'function') showRegionsPage(); }, 300);
+      } else if (h && h.startsWith('#region/')) {
+        var regionId = h.replace('#region/', '');
+        setTimeout(function () { if (typeof showRegionsPage === 'function' && typeof showRegionDetail === 'function') { showRegionsPage(); setTimeout(() => showRegionDetail(regionId), 100); } }, 300);
+      } else if (h === '#classes') {
+        setTimeout(function () { if (typeof showClassesPage === 'function') showClassesPage(); }, 300);
+      } else if (h && h.startsWith('#class/')) {
+        var classId = h.replace('#class/', '');
+        setTimeout(function () { if (typeof openClassDetail === 'function') openClassDetail(classId); }, 300);
+      } else if (h === '#races') {
+        setTimeout(function () { if (typeof showRacesPage === 'function') showRacesPage(); }, 300);
+      } else if (h && h.startsWith('#race/')) {
+        var raceId = h.replace('#race/', '');
+        setTimeout(function () { if (typeof openRaceDetail === 'function') openRaceDetail(raceId); }, 300);
+      }
+    });
+  </script>
+</body>
+
+</html>

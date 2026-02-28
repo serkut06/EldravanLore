@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Netlify folder
+.netlify
+
+# Backup files
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Gemini brain
+.gemini/
