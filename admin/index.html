@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Eldravan Yönetici Paneli</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --primary: #c89b3c;
+            --text: #f0e6d2;
+            --muted: #a0a0b0;
+            --danger: #e23b3b;
+            --border: rgba(200, 155, 60, 0.2);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 16px;
+            color: var(--muted);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: var(--surface);
+            color: var(--primary);
+        }
+
+        .main-content {
+            flex: 1;
+            background-color: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: var(--text);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn.danger {
+            background-color: var(--danger);
+            color: #fff;
+        }
+
+        .btn.secondary {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .list-view {
+            display: grid;
+            gap: 15px;
+        }
+
+        .list-item {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+        }
+
+        .list-item:hover {
+            border-color: var(--primary);
+        }
+
+        .list-item-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .list-item-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* LOGIN OVERLAY */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-card {
+            background: #1e1e1e;
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 40px;
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-card h2 {
+            margin: 0;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .login-btn {
+            padding: 12px;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 14px;
+            text-align: center;
+            background: rgba(226, 59, 59, 0.1);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--danger);
+        }
+
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-10px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+    </style>
+    <script>
+        // AUTH CHECK (Immediate)
+        (function () {
+            if (sessionStorage.getItem('eldravanAdminAuth') !== 'true') {
+                document.documentElement.classList.add('not-authenticated');
+            }
+        })();
+    </script>
+    <style>
+        .not-authenticated body>*:not(#loginOverlay) {
+            display: none !important;
+        }
+
+        .not-authenticated #loginOverlay {
+            display: flex !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMİN LOGIN OVERLAY -->
+    <div id="loginOverlay" class="login-overlay" style="display:none;">
+        <div class="login-card" id="loginCard">
+            <h2>ADMİN GİRİŞİ</h2>
+            <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:15px;">
+                <input type="text" id="admUser" class="login-input" placeholder="Kullanıcı Adı" required
+                    autocomplete="username">
+                <input type="password" id="admPass" class="login-input" placeholder="Şifre" required
+                    autocomplete="current-password">
+                <div id="admError" class="login-error" style="display:none;">Hatalı kullanıcı adı veya şifre!</div>
+                <button type="submit" class="login-btn">GİRİŞ YAP</button>
+            </form>
+            <a href="/"
+                style="text-align:center; color:var(--muted); text-decoration:none; font-size:14px; margin-top:10px;">←
+                Siteye Dön</a>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_UNAME = 'EccovV';
+        const ADMIN_PWORD = 'Serkut0618+-';
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('admUser').value;
+            const p = document.getElementById('admPass').value;
+            const err = document.getElementById('admError');
+            const card = document.getElementById('loginCard');
+
+            if (u === ADMIN_UNAME && p === ADMIN_PWORD) {
+                sessionStorage.setItem('eldravanAdminAuth', 'true');
+                document.documentElement.classList.remove('not-authenticated');
+                document.getElementById('loginOverlay').style.display = 'none';
+            } else {
+                err.style.display = 'block';
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+            }
+        }
+
+        // Show overlay if not auth
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('eldravanAdminAuth') !== 'true') {
+                document.getElementById('loginOverlay').style.display = 'flex';
+            }
+        });
+    </script>
+
+    <header>
+        <h1>Eldravan DM Yöneticisi</h1>
+        <div>
+            <button class="btn secondary" onclick="exportData()">Veritabanını İndir</button>
+            <input type="file" id="importFile" style="display:none" accept=".json" onchange="importData(event)">
+            <button class="btn secondary" onclick="document.getElementById('importFile').click()">Yedeği Yükle</button>
+            <a href="/" class="btn" style="margin-left:10px; text-decoration:none;">Siteye Dön</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="menu-item active" onclick="switchTab('regions')">Bölgeler</div>
+            <div class="menu-item" onclick="switchTab('champions')">Şampiyonlar</div>
+            <div class="menu-item" onclick="switchTab('classes')">Sınıflar</div>
+            <div class="menu-item" onclick="switchTab('races')">Irklar</div>
+            <!-- Add more tabs as needed -->
+        </aside>
+
+        <main class="main-content">
+
+            <!-- REGIONS TAB -->
+            <div id="tab-regions">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Bölgeler Listesi</h2>
+                    <button class="btn" onclick="openRegionForm()">Yeni Bölge Ekle</button>
+                </div>
+
+                <div class="list-view" id="regionsList">
+                    <!-- Populated by JS -->
+                    <p class="muted">Bölgeler yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- REGION FORM -->
+            <div id="form-region" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 id="regionFormTitle">Bölge Ekle / Düzenle</h2>
+                    <button class="btn secondary" onclick="closeRegionForm()">İptal</button>
+                </div>
+
+                <form id="regionForm" onsubmit="saveRegion(event)">
+                    <input type="hidden" id="r_id">
+
+                    <div class="form-group">
+                        <label>Bölge Adı (Name) *</label>
+                        <input type="text" id="r_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Benzersiz Kimlik (ID) * (Örn: gunes-sehri) <small style="color:var(--muted)">Sistem içi
+                                kullanım içindir</small></label>
+                        <input type="text" id="r_slug" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Bölge Türü (Type) (Örn: Kıta, Şehir)</label>
+                            <input type="text" id="r_type">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Hanedan Kısa Adı (Örn: Leonhart)</label>
+                            <input type="text" id="r_dynasty">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hanedan Tam Adı (Örn: Leonhart Hanedanı (Kral))</label>
+                        <input type="text" id="r_dynastyLabel">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Slogan</label>
+                        <input type="text" id="r_slogan">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Arkaplan Görseli Linki (Örn: /regions/gunes-sehri.png)</label>
+                            <input type="text" id="r_image">
+                            <small style="color:var(--muted)">Görseli projenin <b>public/regions/</b> klasörüne
+                                atın.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Arkaplan Videosu Linki (Örn: /regions/videos/gunes-sehri.mp4)</label>
+                            <input type="text" id="r_video">
+                            <small style="color:var(--muted)">Videoyu <b>public/regions/videos/</b> klasörüne
+                                atın.</small>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Kart Arması (Örn: /regions/crests/x.png)</label>
+                            <input type="text" id="r_crest">
+                            <small style="color:var(--muted)">Görseli <b>public/regions/crests/</b> klasörüne
+                                atın.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detay Arması (Örn: /regions/crests/x.png)</label>
+                            <input type="text" id="r_detailCrest">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bayrak Görseli (Örn: /regions/flags/x.png)</label>
+                            <input type="text" id="r_flag">
+                            <small style="color:var(--muted)">Görseli <b>public/regions/flags/</b> klasörüne
+                                atın.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ana Hikaye (Lore)</label>
+                        <textarea id="r_lore" rows="6"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Özellikler (İsteğe Bağlı)</label>
+                        <div id="featuresContainer"
+                            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+                            <!-- Dynamic Feature Rows go here -->
+                        </div>
+                        <button type="button" class="btn secondary" onclick="addFeatureRow()"
+                            style="font-size: 12px; padding: 6px 12px;">+ Yeni Özellik Ekle (Tapınak, Birlik
+                            vs.)</button>
+                    </div>
+                    <button type="submit" class="btn">Kaydet</button>
+                </form>
+            </div>
+
+            <!-- TAB: CHAMPIONS -->
+            <div id="tab-champions" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Şampiyonlar Listesi</h2>
+                    <button class="btn" onclick="openChampionForm()">Yeni Şampiyon Ekle</button>
+                </div>
+                <div class="list-view" id="championsList">
+                    <p class="muted">Şampiyonlar yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- FORM: CHAMPION -->
+            <div id="form-champion" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 id="championFormTitle">Şampiyon Ekle / Düzenle</h2>
+                    <button class="btn secondary" onclick="closeChampionForm()">İptal</button>
+                </div>
+
+                <form id="championForm" onsubmit="saveChampion(event)">
+                    <input type="hidden" id="c_id">
+
+                    <!-- IDENTITY -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Şampiyon Adı *</label>
+                            <input type="text" id="c_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Benzersiz Kimlik (Slug) *</label>
+                            <input type="text" id="c_slug" required>
+                            <small style="color:var(--muted)">Sadece küçük harf ve tire. (Örn: arelia-vorn)</small>
+                        </div>
+                    </div>
+
+                    <!-- LORE ROLES & QUOTES -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Unvan (Kicker) (Örn: YEMİNLİ MUHAFIZ)</label>
+                            <input type="text" id="c_kicker">
+                        </div>
+                        <div class="form-group">
+                            <label>Motto (Örn: Kalkan düşmez, yemin sönmez.)</label>
+                            <input type="text" id="c_motto">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alıntı (Quote)</label>
+                        <textarea id="c_quote" rows="2"
+                            placeholder='Örn: "İntikam değil, gerçek istiyorum..."'></textarea>
+                    </div>
+
+                    <!-- IMAGE & REGION INFO -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Kahraman Görseli Linki</label>
+                            <input type="text" id="c_heroImage" placeholder="Örn: /home-characters/resimadim.png">
+                            <small style="color:var(--muted)">Görseli projenin <b>public/home-characters/</b> klasörüne
+                                atıp adresini buraya slash (/) ile başlayarak yazın.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Kahraman Video Linki (Opsiyonel)</label>
+                            <input type="text" id="c_heroVideo"
+                                placeholder="Örn: /home-characters/videos/videoadim.mp4">
+                            <small style="color:var(--muted)">Arkaplanda oynayacak video için dosya yolunu (veya link)
+                                girin.</small>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Irk (Race) (Örn: BUÇUKLUK / HALFLING)</label>
+                            <input type="text" id="c_race">
+                            <small style="color:var(--muted)">Bir ırk giriniz (Örn: ELF, CÜCE).</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Sınıf Genel (Role) (Örn: SAVAŞÇI / FIGHTER)</label>
+                            <input type="text" id="c_role">
+                            <small style="color:var(--muted)">Virgülle ayırarak birden fazla sınıf girebilirsiniz (Örn:
+                                SAVAŞÇI, BÜYÜCÜ).</small>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Sınıf Detay (Role Detail)</label>
+                            <input type="text" id="c_roleDetail" placeholder="Örn: İnsan Warrior">
+                        </div>
+                        <div class="form-group">
+                            <label>Bağlı Olduğu Bölge İsmi</label>
+                            <input type="text" id="c_region" placeholder="Örn: VALDORİA">
+                        </div>
+                        <div class="form-group">
+                            <label>Bölge ID'si (Region Slug)</label>
+                            <input type="text" id="c_regionId" placeholder="Örn: arthalon">
+                            <small style="color:var(--muted)">Arma çekmek ve harita linki için.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bölge Alt Bilgisi (Örn: Leonhearth Hanedanı)</label>
+                        <input type="text" id="c_regionSub">
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 30px 0;">
+
+                    <!-- STORY HIGHLIGHTS -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Hikaye Başlığı</label>
+                            <input type="text" id="c_storyTitle">
+                        </div>
+                        <div class="form-group">
+                            <label>Yazar</label>
+                            <input type="text" id="c_storyAuthor">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Hikaye Özeti (Excerpt)</label>
+                        <textarea id="c_storyExcerpt" rows="2"></textarea>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 30px 0;">
+
+                    <!-- FULL STORY -->
+                    <div class="form-group">
+                        <label>Kısa Biyografi (İlk Paragraf - Bio)</label>
+                        <textarea id="c_bio" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tam Hikaye Paragrafları</label>
+                        <div id="fullStoryContainer"
+                            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+                            <!-- Dynamic Paragraph Rows go here -->
+                        </div>
+                        <button type="button" class="btn secondary" onclick="addFullStoryRow()"
+                            style="font-size: 12px; padding: 6px 12px;">+ Yeni Paragraf Ekle</button>
+                    </div>
+
+                    <button type="submit" class="btn">Şampiyonu Kaydet</button>
+                </form>
+            </div>
+
+            <!-- TAB: CLASSES -->
+            <div id="tab-classes" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Sınıflar Listesi</h2>
+                    <button class="btn" onclick="openClassForm()">Yeni Sınıf Ekle</button>
+                </div>
+                <div class="list-view" id="classesList">
+                    <p class="muted">Sınıflar yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- FORM: CLASS -->
+            <div id="form-class" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 id="classFormTitle">Sınıf Ekle / Düzenle</h2>
+                    <button class="btn secondary" onclick="closeClassForm()">İptal</button>
+                </div>
+
+                <form id="classForm" onsubmit="saveClass(event)">
+                    <input type="hidden" id="cl_id">
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Sınıf Adı (Türkçe) *</label>
+                            <input type="text" id="cl_name" required placeholder="Örn: Barbar">
+                        </div>
+                        <div class="form-group">
+                            <label>Benzersiz Kimlik (Slug) *</label>
+                            <input type="text" id="cl_slug" required placeholder="Örn: barbar">
+                            <small style="color:var(--muted)">Sadece küçük harf ve tire. (Genellikle İngilizce adı veya
+                                rol)</small>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>İngilizce Adı (İsteğe Bağlı)</label>
+                            <input type="text" id="cl_nameEn" placeholder="Örn: Barbarian">
+                        </div>
+                        <div class="form-group">
+                            <label>İkon URL'i</label>
+                            <input type="text" id="cl_icon" placeholder="Örn: /assets/images/ic-damage.png">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Can Zarı (Hit Die)</label>
+                            <input type="text" id="cl_hitDie" placeholder="Örn: d12">
+                        </div>
+                        <div class="form-group">
+                            <label>Birincil Yetenek</label>
+                            <input type="text" id="cl_primaryAbility" placeholder="Örn: Kuvvet">
+                        </div>
+                        <div class="form-group">
+                            <label>Kurtarma Atışları</label>
+                            <input type="text" id="cl_savingThrows" placeholder="Örn: KUV, DAY">
+                            <small style="color:var(--muted)">Virgülle ayırın</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Zırh Uzmanlıkları</label>
+                        <input type="text" id="cl_armorProficiencies"
+                            placeholder="Örn: Hafif zırh, Orta zırh, Kalkanlar">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Silah Uzmanlıkları</label>
+                        <input type="text" id="cl_weaponProficiencies"
+                            placeholder="Örn: Basit silahlar, Dövüş silahları">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 3fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Beceri Seçenekleri</label>
+                            <input type="text" id="cl_skillChoices" placeholder="Örn: Hayvan İdaresi, Atletizm...">
+                        </div>
+                        <div class="form-group">
+                            <label>Beceri Sayısı</label>
+                            <input type="number" id="cl_skillCount" placeholder="Örn: 2" min="0" max="10">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sınıf Açıklaması (Lore)</label>
+                        <textarea id="cl_description" rows="3"
+                            placeholder="Sınıfın dünyadaki yeri, genel özellikleri..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sınıf Özellikleri (Features)</label>
+                        <div id="classFeaturesContainer"
+                            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+                            <!-- Dynamic Feature Rows go here -->
+                        </div>
+                        <button type="button" class="btn secondary" onclick="addClassFeatureRow()"
+                            style="font-size: 12px; padding: 6px 12px;">+ Yeni Özellik Ekle (Eylem Patlaması, Öfke
+                            vs.)</button>
+                    </div>
+
+                    <button type="submit" class="btn">Sınıfı Kaydet</button>
+                </form>
+            </div>
+
+            <!-- TAB: RACES -->
+            <div id="tab-races" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Irklar Listesi</h2>
+                    <button class="btn" onclick="openRaceForm()">Yeni Irk Ekle</button>
+                </div>
+                <div class="list-view" id="racesList">
+                    <p class="muted">Irklar yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- FORM: RACE -->
+            <div id="form-race" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 id="raceFormTitle">Irk Ekle / Düzenle</h2>
+                    <button class="btn secondary" onclick="closeRaceForm()">İptal</button>
+                </div>
+
+                <form id="raceForm" onsubmit="saveRace(event)">
+                    <input type="hidden" id="rc_id">
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Irk Adı (Türkçe) *</label>
+                            <input type="text" id="rc_name" required placeholder="Örn: Cüce">
+                        </div>
+                        <div class="form-group">
+                            <label>Benzersiz Kimlik (Slug) *</label>
+                            <input type="text" id="rc_slug" required placeholder="Örn: cuce">
+                            <small style="color:var(--muted)">Sadece küçük harf ve tire.</small>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>İngilizce Adı (İsteğe Bağlı)</label>
+                            <input type="text" id="rc_nameEn" placeholder="Örn: Dwarf">
+                        </div>
+                        <div class="form-group">
+                            <label>İkon URL'i</label>
+                            <input type="text" id="rc_icon" placeholder="Örn: /assets/images/ic-damage.png">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Hız (Speed)</label>
+                            <input type="text" id="rc_speed" placeholder="Örn: 25 fit">
+                        </div>
+                        <div class="form-group">
+                            <label>Boyut (Size)</label>
+                            <input type="text" id="rc_size" placeholder="Örn: Orta">
+                        </div>
+                        <div class="form-group">
+                            <label>Diller (Languages)</label>
+                            <input type="text" id="rc_languages" placeholder="Örn: Ortak Dil, Cüce Dili">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Irk Açıklaması (Lore)</label>
+                        <textarea id="rc_description" rows="3"
+                            placeholder="Irkın dünyadaki yeri, genel özellikleri..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Irk Özellikleri (Features)</label>
+                        <div id="raceFeaturesContainer"
+                            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+                            <!-- Dynamic Feature Rows go here -->
+                        </div>
+                        <button type="button" class="btn secondary" onclick="addRaceFeatureRow()"
+                            style="font-size: 12px; padding: 6px 12px;">+ Yeni Özellik Ekle (Karanlık Görüş
+                            vs.)</button>
+                    </div>
+
+                    <button type="submit" class="btn">Irkı Kaydet</button>
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/assets/js/character-data.js"></script>
+    <script src="/assets/js/regions.js"></script>
+    <script src="/assets/js/class-data.js"></script>
+    <script src="/assets/js/race-data.js"></script>
+    <script src="/admin/admin.js"></script>
+</body>
+
+</html>
